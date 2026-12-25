@@ -215,8 +215,8 @@
   var rodPinB  = mk('circle', {r:5.5, fill:'#fff', stroke:'#f97316','stroke-width':2.5}, svg1);
   var rodTip   = mk('circle', {r:7, fill:'#f97316', stroke:'#fff','stroke-width':2}, svg1);
   var rodLblBar = mk('text', {'font-size':13,'font-weight':600,fill:'#334155','paint-order':'stroke',stroke:'#fbfdff','stroke-width':4,'stroke-linejoin':'round'}, svg1);
-  var rodLblFin = mk('text', {'font-size':13,'font-weight':600,fill:'#c2410c','paint-order':'stroke',stroke:'#fbfdff','stroke-width':4,'stroke-linejoin':'round'}, svg1);
   rodLblBar.textContent = '直杆（二力杆）';
+  var rodLblFin = mk('text', {'font-size':13,'font-weight':600,fill:'#c2410c','paint-order':'stroke',stroke:'#fbfdff','stroke-width':4,'stroke-linejoin':'round'}, svg1);
   rodLblFin.textContent = '指节';
 
   var elRodTheta = document.getElementById('rodTheta');
@@ -304,10 +304,10 @@
   setCircle(pinB, B2); setCircle(pinD, D2);
 
   var lbProx = mk('text', {'font-size':13,'font-weight':600,fill:'#1d4ed8','paint-order':'stroke',stroke:'#fbfdff','stroke-width':4,'stroke-linejoin':'round'}, svg2);
-  var lbDist = mk('text', {'font-size':13,'font-weight':600,fill:'#c2410c','paint-order':'stroke',stroke:'#fbfdff','stroke-width':4,'stroke-linejoin':'round'}, svg2);
-  var lbCoup = mk('text', {'font-size':13,'font-weight':600,fill:'#047857','paint-order':'stroke',stroke:'#fbfdff','stroke-width':4,'stroke-linejoin':'round'}, svg2);
   lbProx.textContent = '近端指节';
+  var lbDist = mk('text', {'font-size':13,'font-weight':600,fill:'#c2410c','paint-order':'stroke',stroke:'#fbfdff','stroke-width':4,'stroke-linejoin':'round'}, svg2);
   lbDist.textContent = '远端指节';
+  var lbCoup = mk('text', {'font-size':13,'font-weight':600,fill:'#047857','paint-order':'stroke',stroke:'#fbfdff','stroke-width':4,'stroke-linejoin':'round'}, svg2);
   lbCoup.textContent = '耦合连杆';
 
   var elLinkA = document.getElementById('linkA');
@@ -363,7 +363,7 @@
   var sv = document.getElementById('speedVal');
   sr.addEventListener('input', function(){
     speed = parseFloat(sr.value);
-    sv.textContent = speed.toFixed(2) + 'x';
+    sv.textContent = speed.toFixed(2).replace(/0$/,'') + 'x';
   });
 
   requestAnimationFrame(frame);
